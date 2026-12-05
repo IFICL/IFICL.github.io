@@ -1763,7 +1763,11 @@ ul.social-icons li {
 .work-tabs-track {
   --work-node-size: 100px;
   --work-node-gap: 32px;
-  display: flex;
+  --work-tab-width: 160px;
+  /* Explicit columns avoid flex-basis/max-content sizing differences on mobile. */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--work-tab-width);
   justify-content: center;
   width: max-content;
   min-width: 100%;
@@ -1786,7 +1790,7 @@ ul.social-icons li {
 
 .work-tab {
   position: relative;
-  flex: 0 0 160px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2140,9 +2144,7 @@ ul.social-icons li {
   .work-tabs-track {
     --work-node-size: 72px;
     --work-node-gap: 14px;
-  }
-  .work-tab {
-    flex-basis: 128px;
+    --work-tab-width: 128px;
   }
   .work-tab img {
     padding: 12px;
